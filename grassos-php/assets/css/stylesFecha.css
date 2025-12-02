@@ -1,0 +1,69 @@
+.pedido-container {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            padding: 15px;
+        }
+        .pedido-header {
+            background-color: #e9ecef;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .producto-item {
+            border-bottom: 1px solid #dee2e6;
+            padding: 8px 0;
+        }
+        .estado-pendiente {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .estado-preparando {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+        .estado-listo {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .estado-completado {
+            background-color: #d1e7dd;
+            color: #0f5132;
+        }
+        .pago-pendiente {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .pago-completado {
+            background-color: #d1e7dd;
+            color: #0f5132;
+        }
+        .badge {
+            font-size: 0.85em;
+            padding: 5px 8px;
+        }
+        .no-data {
+            text-align: center;     
+            padding: 30px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        .spinner-border {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+        .aumento-descuento {
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+        .total-final {
+            font-weight: bold;
+            color: #007bff;
+        }
+        .total-general {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #007bff;
+            margin-top: 15px;
+            text-align: right;
+        }

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/kitchen-styles.css">
+    <title>Vista de Cocina - Grasso's</title>
+</head>
+<body>
+    <div class="header">
+        <h1>Vista de Cocina</h1>
+        <div class="time" id="currentTime"></div>
+        <div class="recover-section">
+            <button onclick="recuperarUltimoPedido()" class="recover-btn">
+                Recuperar último pedido (<span id="pedidosRecuperablesCount">0</span>)
+            </button>
+        </div>
+    </div>
+
+    <div class="orders-grid" id="pedidosCocina">
+        <!-- Los pedidos se muestran aqui dinamicamente-->
+    </div>
+
+    <script src="assets/js/kitchen.js"></script>
+</body>
+</html>

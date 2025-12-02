@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grassos pizza</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <nav class="nav-tabs">
+        <img src="" alt="">
+        <button class="active" onclick="cambiarVista('recepcion',event)">Recepción</button>
+        <button onclick="cambiarVista('cocina', event)">Cocina</button>
+        <button onclick="cambiarVista('pedidos', event)">Pedidos</button>
+    </nav>
+
+    <div class="container">
+        <!-- Lista de pedidos activos -->
+        <div class="orders-list">
+            <div class="orders-list-header">
+                <h2>Pedidos Activos</h2>
+                <span id="activeOrdersCount">0 pedidos activos</span>
+            </div>
+            <div class="orders-grid" id="ordersGrid">
+                <!-- Aquí se mostrarán los pedidos activos -->
+            </div>
+        </div>
+
+        <!-- Panel de productos -->
+        <h1 class="panel-title">MENU MOSTRADOR <br> <br> pizzas </h1>
+<div class="products-panel" id="productosPanel">        
+   <!-- Los productos se generan dinámicamente -->
+</div>
+
+<h1 class="panel-title"> complementos</h1>
+<div class="products-panel2" id="productosPanel2">
+</div>
+
+<h1 class="panel-title"> mitades</h1>
+<div class="products-panel3" id="productosPanel3">
+</div>
+
+<h1 class="panel-title"><br>MENU DOMICILIO <br><br> pizzas </h1>
+<div class="products-panel4" id="productosPanel4">
+</div>
+
+<h1 class="panel-title">complementos</h1>
+<div class="products-panel5" id="productosPanel5">
+</div>
+
+<h1 class="panel-title">mitades</h1>
+<div class="products-panel6" id="productosPanel6">
+</div>
+
+        <!-- Panel de pedido actual -->
+        <div class="current-order">
+            <div class="order-header">
+                <h2>Pedido Actual</h2>
+                <span id="orderNumber"></span>
+            </div>
+
+            <div class="order-items" id="itemsPedido">
+                <!-- Items del pedido -->
+            </div>
+            <!-- ELEMENTO PARA DESCUENTOS -->
+            <div class="order-summary">
+                <div class="discount-row">
+                    <input type="number" 
+                           id="descuentoPorcentaje" 
+                           placeholder="Descuento $" 
+                           min="0" 
+                           class="order-input">
+                    <button class="apply-discount-btn" onclick="aplicarDescuento()">Aplicar</button>
+                </div>
+
+                <div class="order-summary">
+                    <div class="increase-row">
+                        <input type="number" 
+                               id="aumentoPesos" 
+                               placeholder="Aumento $" 
+                               min="0" 
+                               class="order-input">
+                        <button class="apply-increase-btn" onclick="aplicarAumento()">Aplicar</button>
+                    </div>
+                    
+                </div>
+                
+                <div class="order-total" id="totalPedido">
+                    Total: $0.00
+                </div>
+            </div>
+            
+            <!-- ELEMENTO PARA MÉTODO DE PAGO -->
+<div class="payment-method">
+    <div class="payment-method-title">Método de Pago:</div>
+    <div class="payment-method-buttons">
+        <button class="payment-method-btn" data-method="efectivo" onclick="seleccionarMetodoPago('efectivo', this)">Efectivo</button>
+        <button class="payment-method-btn" data-method="tarjeta" onclick="seleccionarMetodoPago('tarjeta', this)">Tarjeta</button>
+        <button class="payment-method-btn" data-method="transferencia" onclick="seleccionarMetodoPago('transferencia', this)">Transferencia</button>
+    </div>
+</div>
+
+            <div class="payment-status">
+                <button class="status-unpaid active" onclick="togglePagoEstado(false)">No Pagado</button>
+                <button class="status-paid" onclick="togglePagoEstado(true)">Pagado</button>
+            </div>
+
+            <textarea 
+                class="order-comments" 
+                id="comentariosPedido"
+                placeholder="Agregar comentarios al pedido..."></textarea>
+
+            <div class="action-buttons">
+                <button class="confirm-btn" onclick="confirmarPedido()">Confirmar Pedido</button>
+                <button class="cancel-btn" onclick="cancelarPedido()">Cancelar</button>
+                <button id="actualizarPedidoBtn" onclick="actualizarPedido()" class="action-button">
+                    Actualizar Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

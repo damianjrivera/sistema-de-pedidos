@@ -1,0 +1,551 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    min-height: 100vh;
+}
+
+/* Layout principal */
+.container {
+    display: grid;
+    grid-template-areas:
+        "orders title1 current"
+        "orders products current"
+        "orders title2 current"
+        "orders products2 current"
+        "orders title3 current"
+        "orders products3 current"
+        "orders title4 current"
+        "orders products4 current"
+        "orders title5 current"
+        "orders products5 current"
+        "orders title6 current"
+        "orders products6 current";
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 20px;
+    padding: 20px;
+    min-height: calc(100vh - 60px);
+}
+
+
+/* Navegación superior */
+.nav-tabs {
+    height: 60px;
+    background-color: #ff7e05;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-tabs button {
+    padding: 8px 16px;
+    border: none;
+    background:white ;
+    color: #000000;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 4px;
+}
+
+.nav-tabs button:hover{
+    background-color: #f0f0f09a;
+}
+
+.nav-tabs button.active {
+    background-color: #ff0000;
+}
+
+.nav-tabs button.active:hover{
+    background-color: #ff030371;
+}
+
+/* Lista de pedidos activos */
+.orders-list {
+    grid-area: orders;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    height: fit-content;
+    position: sticky;
+    top: 80px; 
+}
+
+.orders-list-header {
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.orders-grid {
+    padding: 15px;
+}
+
+
+.edit-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.edit-button:hover {
+    background-color: #45a049;
+}
+/* Paneles de productos */
+.products-panel, .products-panel2, .products-panel3, .products-panel4, .products-panel5, .products-panel6 {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    height: fit-content;
+}
+
+.products-panel {
+    grid-area: products;
+}
+
+.products-panel2 {
+    grid-area: products2;
+}
+
+
+.product-btn {
+    padding: 10px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.product-btn:hover {
+    background-color: #f8f9fa;
+    transform: translateY(-2px);
+}
+
+/* Panel de pedido actual */
+.current-order {
+    grid-area: current;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 15px;
+    height: fit-content;
+    position: sticky;
+    top: 80px; 
+}
+
+.order-header {
+    padding-bottom: 15px;
+    border-bottom: 1px solid #dee2e6;
+    margin-bottom: 15px;
+}
+
+.order-items {
+    flex-grow: 1;
+    overflow-y: auto;
+    margin-bottom: 15px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.remove-btn {
+    border: none;
+    background: none;
+    color: #dc3545;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0 5px;
+}
+
+.order-summary {
+    padding: 15px 0;
+    border-top: 1px solid #dee2e6;
+    margin-top: auto;
+}
+.discount-row {
+    margin: 10px 0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.apply-discount-btn {
+    padding: 8px 15px;
+    background-color: #34A853;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.apply-discount-btn:hover {
+    background-color: #2d9147;
+}
+
+.increase-row {
+    margin: 10px 0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.apply-increase-btn {
+    padding: 8px 15px;
+    background-color: #FF6347;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.apply-increase-btn:hover {
+    background-color: #FF4500;
+}
+.payment-status {
+    margin-top: 5px;
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.payment-status button {
+    margin-top: 5px;
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.payment-status button:hover{
+    background-color: white;
+}
+
+.payment-status button.active {
+    background-color: #28a745;
+    color: white;
+    border-color: #28a745;
+}
+
+.payment-status button.active:hover{
+    background-color: #28a746c0;
+
+}
+.order-comments {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    margin: 15px 0;
+    resize: vertical;
+    min-height: 80px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.confirm-btn, .cancel-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.confirm-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+.confirm-btn:hover{
+    background-color: #28a746d5;
+}
+.cancel-btn {
+    background-color: #dc3545;
+    color: white;
+}
+.cancel-btn:hover {
+    background-color: #dc3546bd;
+
+}
+
+.order-input {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+}
+
+
+.order-card {
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    padding: 15px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.order-card-header strong {
+    margin-top: 5px;
+    font-size: 16px;
+    color: #333;
+}
+
+.order-card-header span {
+
+    color: #666;
+    font-size: 14px;
+}
+
+.order-card-content {
+
+    margin: 10px 0;
+}
+
+.order-card-content p {
+    color: #555;
+    margin: 5px 0;
+}
+
+.order-card-content small {
+    color: #777;
+    font-size: 12px;
+}
+
+.order-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-right: 5px;
+}
+
+.status-pendiente {
+    background-color: #ffd700;
+    color: #000;
+}
+
+.status-efectivo {
+    background-color: #00e5ff;
+    color: #000;
+}
+
+.status-TARJETA {
+    background-color: #00e5ff;
+    color: #000;
+}
+.status-transferencia {
+    background-color: #00e5ff;
+    color: #000;
+}
+
+.status-pagado {
+    margin-top: 5px;
+    background-color: #4CAF50;
+    color: white;
+}
+
+.status-no_pagado {
+    margin-top: 5px;
+    width:100px;
+    background-color: #dc3545;
+    color: white;
+}
+
+
+#actualizarPedidoBtn{
+    display: none;
+    background-color: #28a745;
+    color: white;
+}
+.action-button {
+    padding: 4px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    margin-left: 8px;
+    transition: all 0.2s ease;
+}
+
+.complete-button {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.complete-button:hover {
+    background-color: #45a049;
+}
+
+.pay-button {
+    margin-left: -2px;
+    margin-top: 5px;
+    background-color: #3538dc;
+    color: white;
+}
+
+.pay-button:hover {
+    background-color: #3923c87f;
+}
+.panel-title {
+    font-size: 24px;
+    color: #2c3e50;
+
+    grid-column: 2; 
+}
+
+.payment-method {
+    margin: 15px 0;
+}
+
+.payment-method-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.payment-method-buttons {
+    display: flex;
+    justify-content: space-between;
+}
+
+.payment-method-btn {
+    flex: 1;
+    padding: 8px;
+    margin: 0 5px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.payment-method-btn:first-child {
+    margin-left: 0;
+}
+
+.payment-method-btn:last-child {
+    margin-right: 0;
+}
+
+.payment-method-btn.active {
+    background-color: #4CAF50;
+    color: white;
+    border-color: #4CAF50;
+}
+
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .container {
+        grid-template-areas:
+        "orders current"
+        "title1 current"
+        "products current"
+        "title2 current"
+        "products2 current"
+        "title3 current"
+        "products3 current"
+        "title4 current"
+        "products4 current"
+        "title5 current"
+        "products5 current"
+        "title6 current"
+        "products6 current";
+        grid-template-columns: 2fr 1fr;
+    }
+    
+    .panel-title {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-areas:
+            "current"
+            "title1"
+            "products"
+            "title2"
+            "products2"
+            "title3"
+            "products3"
+            "title4"
+            "products4"
+            "title5"
+            "products5"
+            "title6"
+            "products6"
+            "orders";
+        grid-template-columns: 1fr;
+    }
+    
+    .panel-title {
+        grid-column: auto;
+    }
+    
+    .products-panel,
+    .products-panel2,
+    .products-panel3,
+    .products-panel4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .products-panel,
+    .products-panel2,
+    .products-panel3,
+    .products-panel4 {
+        grid-template-columns: 1fr;
+    }
+}
